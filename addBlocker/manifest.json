@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Simple Ad Blocker (YouTube Supported)",
+  "version": "2.0",
+  "description": "Blocks ads on websites and YouTube.",
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Ad Blocker Active"
+  }
+}
